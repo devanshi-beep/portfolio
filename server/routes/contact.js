@@ -57,7 +57,7 @@ function validatePayload(body) {
   };
 }
 
-function hasSmtpConfig() {
+export function hasSmtpConfig() {
   return Boolean(
     process.env.SMTP_HOST &&
       process.env.SMTP_USER &&
@@ -117,6 +117,17 @@ router.post('/', async (req, res) => {
         success: true,
         delivery: 'email',
         message: 'Thanks for reaching out! Your message has been sent.',
+      });
+    }
+
+    if (process.env.NODE_ENV === 'production') {
+      console.warn(
+        '[Contact API] SMTP environment variables are missing in production.'
+      );
+      return res.status(503).json({
+        success: false,
+        message:
+          'Email delivery is not configured on the server yet. Please reach out directly via email.',
       });
     }
 

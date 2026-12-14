@@ -22,7 +22,11 @@ const INITIAL_VALUES = {
   website: '', // Hidden honeypot field for bot filtering
 };
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const DEFAULT_PROD_API = 'https://portfolio-05mg.onrender.com';
+const RAW_API_BASE =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? DEFAULT_PROD_API : '');
+const API_BASE = RAW_API_BASE.trim().replace(/\/+$/, '');
 
 const SOCIAL_ICON_MAP = {
   GitHub: GitHubIcon,
