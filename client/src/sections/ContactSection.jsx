@@ -38,7 +38,10 @@ const SOCIAL_ICON_MAP = {
  * Direct contact channels paired with a validated form backed by Express (/api/contact).
  */
 export default function ContactSection() {
-  const { profile, socials } = portfolioData;
+  const { profile, socials, experience, achievements } = portfolioData;
+  const contactNumber =
+    4 + (experience?.length ? 1 : 0) + (achievements?.length ? 1 : 0) + 1;
+  const contactEyebrow = `${String(contactNumber).padStart(2, '0')} / Contact`;
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', text: '' });
@@ -126,7 +129,7 @@ export default function ContactSection() {
     <section id="contact" className="section" aria-labelledby="contact-heading">
       <div className="container">
         <SectionHeader
-          eyebrow="07 / Contact"
+          eyebrow={contactEyebrow}
           title="Let's Build Something Meaningful"
           subtitle="Have a role, internship, or project inquiry? Send a message below or connect directly."
           headingId="contact-heading"

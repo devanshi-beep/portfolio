@@ -8,6 +8,7 @@ import Reveal from '../components/Reveal';
  */
 export default function ExperienceSection() {
   const { experience } = portfolioData;
+  if (!experience?.length) return null;
 
   return (
     <section id="experience" className="section" aria-labelledby="experience-heading">

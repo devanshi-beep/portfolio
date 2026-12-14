@@ -9,7 +9,8 @@
  */
 
 import developerAvatar from '../assets/images/developer-avatar.jpg';
-import projectPlaceholder from '../assets/images/project-placeholder.svg';
+import tripSplitPreview from '../assets/images/trip-split-preview.jpg';
+import festScannerPreview from '../assets/images/fest-scanner-preview.jpg';
 
 export const portfolioData = {
   profile: {
@@ -23,7 +24,7 @@ export const portfolioData = {
     email: 'devanshiagnihotri7@gmail.com',
     avatarUrl: developerAvatar,
     avatarAlt: 'Stylized 3D developer avatar of Devanshi Agnihotri',
-    resumeUrl: '/resume-placeholder.pdf',
+    resumeUrl: '/Devanshi-Agnihotri-Resume.pdf',
     resumeFileName: 'Devanshi-Agnihotri-Resume.pdf',
   },
 
@@ -31,7 +32,7 @@ export const portfolioData = {
     { label: 'About', targetId: 'about' },
     { label: 'Skills', targetId: 'skills' },
     { label: 'Projects', targetId: 'projects' },
-    { label: 'Experience', targetId: 'experience' },
+    { label: 'Education', targetId: 'education' },
     { label: 'Contact', targetId: 'contact' },
   ],
 
@@ -94,95 +95,77 @@ export const portfolioData = {
 
   projects: [
     {
-      slug: 'project-one-placeholder',
-      title: '[Project One Title]',
+      slug: 'trip-split',
+      title: 'Trip Split – Smart Group Travel Expense Manager',
       shortDescription:
-        '[Concise 1-2 sentence summary of the problem solved, your technical approach, and the outcome.]',
+        'A full-stack MERN application that simplifies group travel expense management by tracking shared expenses, calculating individual balances, and generating optimized settlements so friends can split trip costs effortlessly.',
       fullDescription:
-        '[Detailed breakdown for the dedicated project view: architecture choices, challenges solved, and key learnings.]',
-      imageUrl: projectPlaceholder,
-      imageAlt: 'Preview placeholder for [Project One Title]',
-      technologies: ['React', 'CSS3', 'Node.js', 'Express'],
-      githubUrl: 'https://github.com/your-username/project-one',
-      liveUrl: 'https://your-project-one-demo.example.com',
+        'Trip Split is a full-stack group travel expense management platform designed to eliminate the confusion of splitting expenses among friends during trips. Users can create trips, invite members through shareable links, record shared expenses, and automatically calculate who owes whom. Built with React.js, Framer Motion, Node.js, Express.js, MongoDB, Mongoose, Socket.IO, JWT, bcrypt, HTTP-only cookies, HMAC-SHA256, OCR receipt scanning, and UPI deep linking.',
+      imageUrl: tripSplitPreview,
+      imageAlt: 'Trip Split group travel expense manager landing page preview',
+      technologies: [
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'Socket.IO',
+        'JWT',
+        'Framer Motion',
+        'OCR',
+      ],
+      githubUrl: 'https://github.com/devanshi-beep/trip-split',
+      liveUrl: 'https://trip-split-three-gamma.vercel.app',
       highlights: [
-        '[Key technical achievement or metric placeholder #1]',
-        '[Key technical achievement or metric placeholder #2]',
+        'Smart Expense Splitting: Equal or custom contribution splits with accurate integer-paise accounting.',
+        'Minimum Settlement Algorithm: Computes an optimized transaction plan to minimize total payments required to settle balances.',
+        'UPI Payment Integration: Safe peer-to-peer UPI payment handoffs for convenient trip settlements.',
+        'Receipt Scanning (OCR): Automatically extracts expense details from uploaded receipts.',
+        'Real-Time Collaboration: Socket.IO broadcasts trip expense updates to members instantaneously.',
+        'Secure Authentication & Budgets: JWT with HTTP-only cookies, bcrypt, HMAC-SHA256, role-based permissions, and group budget tracking.',
       ],
     },
     {
-      slug: 'project-two-placeholder',
-      title: '[Project Two Title]',
+      slug: 'fest-scanner',
+      title: 'Fest Scanner – Smart Event Registration & QR Check-in System',
       shortDescription:
-        '[Concise 1-2 sentence summary of another real project you built or plan to showcase.]',
+        'A full-stack MERN application that streamlines event entry management through QR-based ticket generation and real-time scanning. It helps organizers manage registrations, prevent duplicate entries, track live attendance, and ensure fast, secure check-ins.',
       fullDescription:
-        '[Detailed breakdown for the dedicated project view: frontend/backend structure and responsive design considerations.]',
-      imageUrl: projectPlaceholder,
-      imageAlt: 'Preview placeholder for [Project Two Title]',
-      technologies: ['JavaScript', 'React Router', 'REST API'],
-      githubUrl: 'https://github.com/your-username/project-two',
-      liveUrl: 'https://your-project-two-demo.example.com',
-      highlights: [
-        '[Key technical achievement or metric placeholder #1]',
-        '[Key technical achievement or metric placeholder #2]',
+        'Fest Scanner is a full-stack event management and QR-based check-in platform designed for college fests, concerts, conferences, workshops, and other live events. It simplifies entry verification by allowing attendees to register and receive unique QR tickets while volunteers validate entry instantaneously via device cameras. Built with React.js, Node.js, Express.js, MongoDB, Mongoose, Socket.IO, JWT Authentication, QR Code Generation & Scanning, and the Camera API.',
+      imageUrl: festScannerPreview,
+      imageAlt: 'Fest Scanner event registration and QR check-in platform preview',
+      technologies: [
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'Socket.IO',
+        'JWT',
+        'QR Code',
+        'Camera API',
       ],
-    },
-    {
-      slug: 'project-three-placeholder',
-      title: '[Project Three Title]',
-      shortDescription:
-        '[Concise 1-2 sentence summary of your third featured project.]',
-      fullDescription:
-        '[Detailed breakdown for the dedicated project view: state management, accessibility, and deployment notes.]',
-      imageUrl: projectPlaceholder,
-      imageAlt: 'Preview placeholder for [Project Three Title]',
-      technologies: ['HTML5', 'CSS3', 'JavaScript'],
-      githubUrl: 'https://github.com/your-username/project-three',
-      liveUrl: '',
+      githubUrl: 'https://github.com/devanshi-beep/festscanner',
+      liveUrl: 'https://festscanner.vercel.app/',
       highlights: [
-        '[Key technical achievement or metric placeholder #1]',
-        '[Key technical achievement or metric placeholder #2]',
+        'QR Ticket Generation: Automatically generates unique QR-code tickets for registered attendees.',
+        'Real-Time QR Scanning: Volunteers validate attendee tickets instantaneously using mobile cameras.',
+        'Duplicate Entry Prevention: Blocks reuse of scanned tickets, including handling simultaneous scan attempts.',
+        'Live Attendance Tracking: Streams real-time attendee counts and event entry statistics to organizers.',
+        'Offline-Ready Check-in & Export: Supports offline scanning/synchronization during network drops plus attendee data export.',
       ],
     },
   ],
 
   education: [
     {
-      institution: '[University / College Name]',
-      degree: '[Degree Name — e.g. B.Tech / B.Sc. in Computer Science]',
-      period: '[Start Year — End Year]',
-      score: '[GPA / Percentage — Optional]',
-      details: '[Relevant coursework, clubs, or academic focus areas.]',
+      institution: 'Sardar Vallabhbhai National Institute of Technology, Surat, Gujarat',
+      degree: 'B.Tech in Electrical Engineering',
+      period: '2024 – 2028',
+      score: '',
+      details: '',
     },
   ],
 
-  experience: [
-    {
-      role: '[Role / Internship Title]',
-      organization: '[Company or Organization Name]',
-      period: '[Month Year — Month Year]',
-      location: '[City / Remote]',
-      responsibilities: [
-        '[Editable bullet 1: Describe a feature you built or bug you resolved.]',
-        '[Editable bullet 2: Describe collaboration, testing, or performance work.]',
-      ],
-    },
-  ],
+  experience: [],
 
-  achievements: [
-    {
-      title: '[Certification or Achievement Title #1]',
-      issuer: '[Issuing Organization or Event]',
-      date: '[Month Year]',
-      credentialUrl: 'https://example.com/credential-placeholder',
-      summary: '[Brief note on what this credential or award recognizes.]',
-    },
-    {
-      title: '[Certification or Achievement Title #2]',
-      issuer: '[Issuing Organization or Event]',
-      date: '[Month Year]',
-      credentialUrl: '',
-      summary: '[Brief note on what this credential or award recognizes.]',
-    },
-  ],
+  achievements: [],
 };

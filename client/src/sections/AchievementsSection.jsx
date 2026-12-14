@@ -8,7 +8,10 @@ import { ArrowUpRightIcon, AwardIcon } from '../components/icons/UiIcons';
  * Displays certifications, awards, and milestones in an editorial card grid.
  */
 export default function AchievementsSection() {
-  const { achievements } = portfolioData;
+  const { achievements, experience } = portfolioData;
+  if (!achievements?.length) return null;
+
+  const eyebrow = experience?.length ? '06 / Achievements' : '05 / Achievements';
 
   return (
     <section
@@ -19,7 +22,7 @@ export default function AchievementsSection() {
       <div className="container">
         <Reveal>
           <SectionHeader
-            eyebrow="06 / Achievements"
+            eyebrow={eyebrow}
             title="Certifications &amp; Highlights"
             headingId="achievements-heading"
           />
