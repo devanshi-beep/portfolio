@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none">
+  <rect width="400" height="460" rx="14" fill="#111216" />
+  <rect x="0.5" y="0.5" width="399" height="459" rx="13.5" stroke="#26272E" />
+  <path d="M0 115H400M0 230H400M0 345H400M100 0V460M200 0V460M300 0V460" stroke="#F3F1EC" stroke-opacity="0.03" />
+  <circle cx="200" cy="170" r="62" fill="#181A20" stroke="#FF6B3D" stroke-opacity="0.45" stroke-width="1.5" />
+  <path d="M98 370C98 309.249 143.667 260 200 260C256.333 260 302 309.249 302 370" fill="#181A20" stroke="#FF6B3D" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="200" y="422" text-anchor="middle" fill="#6F6D67" font-family="monospace" font-size="12" letter-spacing="1.5">PORTRAIT PLACEHOLDER</text>
+</svg>

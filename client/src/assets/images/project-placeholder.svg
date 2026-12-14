@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" rx="12" fill="#111216" />
+  <rect x="0.5" y="0.5" width="799" height="479" rx="11.5" stroke="#26272E" />
+  <rect x="40" y="40" width="720" height="42" rx="8" fill="#181A20" />
+  <circle cx="64" cy="61" r="5" fill="#EC4899" fill-opacity="0.8" />
+  <circle cx="84" cy="61" r="5" fill="#D946EF" fill-opacity="0.65" />
+  <circle cx="104" cy="61" r="5" fill="#32343D" />
+  <rect x="40" y="106" width="446" height="230" rx="10" fill="#181A20" stroke="#26272E" />
+  <rect x="506" y="106" width="254" height="106" rx="10" fill="#181A20" stroke="#EC4899" stroke-opacity="0.35" />
+  <rect x="506" y="230" width="254" height="106" rx="10" fill="#181A20" stroke="#26272E" />
+  <text x="400" y="408" text-anchor="middle" fill="#6F6E77" font-family="monospace" font-size="15" letter-spacing="1.8">PROJECT PREVIEW PLACEHOLDER</text>
+</svg>
