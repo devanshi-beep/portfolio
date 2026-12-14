@@ -101,6 +101,19 @@ export default function ProjectDetailPage() {
               <h2 className="detail-subheading">Overview &amp; Architecture</h2>
               <p className="about-paragraph">{project.fullDescription}</p>
 
+              {project.engineeringChallenges?.length > 0 && (
+                <>
+                  <h3 className="detail-subheading" style={{ marginTop: '1.75rem' }}>
+                    Main Engineering Challenges
+                  </h3>
+                  <ul className="entry-bullets">
+                    {project.engineeringChallenges.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
               {project.highlights?.length > 0 && (
                 <>
                   <h3 className="detail-subheading" style={{ marginTop: '1.75rem' }}>

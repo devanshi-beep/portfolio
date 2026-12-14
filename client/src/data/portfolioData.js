@@ -1,11 +1,7 @@
 /**
  * Central Portfolio Data Configuration
- * ---------------------------------------------------------------------------
- * Edit this file to update your personal details, links, skills, projects,
- * education, experience, and achievements without touching UI components.
- *
- * NOTE: Entries marked with [EDITABLE] are placeholders until you replace
- * them with your real information.
+ * Holds Devanshi Agnihotri's authentic profile, skills, projects,
+ * education, and factual industrial training details.
  */
 
 import developerAvatar from '../assets/images/developer-avatar.jpg';
@@ -19,11 +15,11 @@ export const portfolioData = {
     title: 'Full-Stack Developer using Generative AI',
     availabilityText: 'Open to Full-Stack & AI Roles · Internships · Projects',
     intro:
-      "I'm a passionate developer who loves building creative and user-friendly web applications. I combine full-stack development with Generative AI to create smart solutions that make everyday tasks easier. I enjoy exploring new technologies, solving real-world problems, and turning innovative ideas into reality.",
+      "I'm a passionate developer who loves building creative and user-friendly web applications. I combine full-stack development with Generative AI to create smart solutions that make everyday tasks easier.",
     location: 'Surat, Gujarat, India',
     email: 'devanshiagnihotri7@gmail.com',
     avatarUrl: developerAvatar,
-    avatarAlt: 'Stylized 3D developer avatar of Devanshi Agnihotri',
+    avatarAlt: 'Portrait avatar of Devanshi Agnihotri',
     resumeUrl: '/Devanshi-Agnihotri-Resume.pdf',
     resumeFileName: 'Devanshi-Agnihotri-Resume.pdf',
   },
@@ -52,9 +48,15 @@ export const portfolioData = {
   about: {
     eyebrow: '01 / About',
     heading: 'Building Digital Experiences with Code & Intelligence.',
-    paragraphs: [
-      "I'm a passionate and aspiring Full-Stack Developer with a strong interest in building modern, responsive, and user-friendly web applications. I enjoy turning creative ideas into functional digital experiences using technologies like HTML, CSS, JavaScript, and React.",
-      "Alongside web development, I'm exploring the exciting world of Generative AI and discovering how AI can make applications smarter, more efficient, and impactful. I love learning new technologies, experimenting with innovative ideas, and solving real-world problems through code. My goal is to combine Full-Stack Development with AI to build meaningful products that make a difference.",
+    storySegments: [
+      {
+        lead: 'Aspiring Full-Stack Developer',
+        body: 'building modern, responsive, and user-friendly web applications with HTML, CSS, JavaScript, and React.',
+      },
+      {
+        lead: 'Exploring Generative AI',
+        body: 'to pair clean full-stack architecture with smart capabilities that solve real-world problems and make everyday tasks easier.',
+      },
     ],
     highlights: [
       { label: 'Focus', value: 'Full-Stack Development & Generative AI' },
@@ -69,8 +71,8 @@ export const portfolioData = {
       skills: [
         { name: 'HTML5', iconKey: 'html' },
         { name: 'CSS3', iconKey: 'css' },
-        { name: 'JavaScript (ES6+)', iconKey: 'javascript' },
-        { name: 'React.js', iconKey: 'react' },
+        { name: 'JavaScript', iconKey: 'javascript' },
+        { name: 'React', iconKey: 'react' },
       ],
     },
     {
@@ -100,7 +102,12 @@ export const portfolioData = {
       shortDescription:
         'A full-stack MERN application that simplifies group travel expense management by tracking shared expenses, calculating individual balances, and generating optimized settlements so friends can split trip costs effortlessly.',
       fullDescription:
-        'Trip Split is a full-stack group travel expense management platform designed to eliminate the confusion of splitting expenses among friends during trips. Users can create trips, invite members through shareable links, record shared expenses, and automatically calculate who owes whom. Built with React.js, Framer Motion, Node.js, Express.js, MongoDB, Mongoose, Socket.IO, JWT, bcrypt, HTTP-only cookies, HMAC-SHA256, OCR receipt scanning, and UPI deep linking.',
+        'Trip Split is a full-stack group travel expense management platform designed to eliminate the confusion of splitting expenses among friends during trips. Users can create trips, invite members through shareable links, record shared expenses, and automatically calculate who owes whom.',
+      engineeringChallenges: [
+        'Preventing floating-point rounding drift in shared splits using integer-paise accounting.',
+        'Minimizing peer-to-peer transfers across groups with an optimized minimum-settlement algorithm.',
+        'Keeping balances synchronized across trip members in real time via Socket.IO alongside secure JWT, HTTP-only cookies, and HMAC-SHA256 trip invitations.',
+      ],
       imageUrl: tripSplitPreview,
       imageAlt: 'Trip Split group travel expense manager landing page preview',
       technologies: [
@@ -108,10 +115,12 @@ export const portfolioData = {
         'Node.js',
         'Express.js',
         'MongoDB',
+        'Mongoose',
         'Socket.IO',
         'JWT',
         'Framer Motion',
         'OCR',
+        'UPI Deep Linking',
       ],
       githubUrl: 'https://github.com/devanshi-beep/trip-split',
       liveUrl: 'https://trip-split-three-gamma.vercel.app',
@@ -126,18 +135,24 @@ export const portfolioData = {
     },
     {
       slug: 'fest-scanner',
-      title: 'Fest Scanner – Smart Event Registration & QR Check-in System',
+      title: 'Fest Check-in Scanner – Smart Event Registration & QR System',
       shortDescription:
         'A full-stack MERN application that streamlines event entry management through QR-based ticket generation and real-time scanning. It helps organizers manage registrations, prevent duplicate entries, track live attendance, and ensure fast, secure check-ins.',
       fullDescription:
-        'Fest Scanner is a full-stack event management and QR-based check-in platform designed for college fests, concerts, conferences, workshops, and other live events. It simplifies entry verification by allowing attendees to register and receive unique QR tickets while volunteers validate entry instantaneously via device cameras. Built with React.js, Node.js, Express.js, MongoDB, Mongoose, Socket.IO, JWT Authentication, QR Code Generation & Scanning, and the Camera API.',
+        'Fest Check-in Scanner is a full-stack event management and QR-based check-in platform designed for college fests, concerts, conferences, workshops, and other live events. Attendees register and receive unique QR tickets while volunteers validate entry instantaneously via device cameras.',
+      engineeringChallenges: [
+        'Preventing duplicate entry when multiple volunteers scan the same ticket concurrently.',
+        'Maintaining reliable gate check-in workflows during network drops via offline scanning and synchronization.',
+        'Streaming live attendee counts and entry statistics to organizers over Socket.IO with JWT-protected volunteer and organizer flows.',
+      ],
       imageUrl: festScannerPreview,
-      imageAlt: 'Fest Scanner event registration and QR check-in platform preview',
+      imageAlt: 'Fest Check-in Scanner event registration and QR check-in platform preview',
       technologies: [
         'React.js',
         'Node.js',
         'Express.js',
         'MongoDB',
+        'Mongoose',
         'Socket.IO',
         'JWT',
         'QR Code',
@@ -157,7 +172,7 @@ export const portfolioData = {
 
   education: [
     {
-      institution: 'Sardar Vallabhbhai National Institute of Technology, Surat, Gujarat',
+      institution: 'Sardar Vallabhbhai National Institute of Technology, Surat',
       degree: 'B.Tech in Electrical Engineering',
       period: '2024 – 2028',
       score: '',
@@ -165,7 +180,17 @@ export const portfolioData = {
     },
   ],
 
-  experience: [],
+  experience: [
+    {
+      role: 'Industrial Training',
+      organization: 'GAIL (India) Limited',
+      period: 'Training',
+      location: '',
+      responsibilities: [
+        'Completed industrial training at GAIL, gaining practical exposure to industrial electrical systems and operations.',
+      ],
+    },
+  ],
 
   achievements: [],
 };

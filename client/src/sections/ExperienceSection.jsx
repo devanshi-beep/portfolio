@@ -1,49 +1,71 @@
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 import SectionHeader from '../components/SectionHeader';
-import Reveal from '../components/Reveal';
 
 /**
  * ExperienceSection
- * Two-column editorial timeline pairing dates and locations with role impact.
+ * Animated vertical timeline showcasing factual industrial training at GAIL.
  */
 export default function ExperienceSection() {
   const { experience } = portfolioData;
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 85%', 'end 65%'],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
+
   if (!experience?.length) return null;
 
   return (
     <section id="experience" className="section" aria-labelledby="experience-heading">
       <div className="container">
-        <Reveal>
-          <SectionHeader
-            eyebrow="05 / Experience"
-            title="Work Experience &amp; Internships"
-            headingId="experience-heading"
-          />
+        <SectionHeader
+          eyebrow="05 / Experience"
+          title="Experience &amp; Training"
+          headingId="experience-heading"
+        />
 
-          <div className="editorial-spec-list">
-            {experience.map((item, index) => (
-              <article key={`${item.organization}-${index}`} className="editorial-spec-row">
-                <div className="spec-meta-col">
+        <div ref={timelineRef} className="animated-timeline">
+          <div className="timeline-track" aria-hidden="true">
+            <motion.span
+              className="timeline-track-fill"
+              style={{ scaleY: lineScaleY }}
+            />
+          </div>
+
+          {experience.map((item, index) => (
+            <motion.article
+              key={`${item.organization}-${index}`}
+              className="timeline-milestone"
+              initial={{ opacity: 0, x: -18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="timeline-glow-node" aria-hidden="true" />
+
+              <div className="milestone-card">
+                <div className="milestone-meta">
                   <span className="mono-badge">{item.period}</span>
                   {item.location && (
                     <span className="spec-location">{item.location}</span>
                   )}
                 </div>
 
-                <div className="spec-content-col">
-                  <h3 className="entry-title">{item.role}</h3>
-                  <p className="entry-subtitle">{item.organization}</p>
+                <h3 className="entry-title">{item.role}</h3>
+                <p className="entry-subtitle">{item.organization}</p>
 
-                  <ul className="entry-bullets">
-                    {item.responsibilities.map((bullet, bulletIndex) => (
-                      <li key={bulletIndex}>{bullet}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+                <ul className="entry-bullets">
+                  {item.responsibilities.map((bullet, bulletIndex) => (
+                    <li key={bulletIndex}>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

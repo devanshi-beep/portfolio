@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 import { scrollToSection, scrollToTop } from '../utils/scroll';
 import Button from './Button';
+import Magnetic from './Magnetic';
 import MobileMenu from './MobileMenu';
 import { DownloadIcon, MenuIcon } from './icons/UiIcons';
 
 /**
  * Sticky top navigation bar featuring:
  * - Brand mark (scrolls to top / home)
- * - Centered pill link group
- * - Resume download button
- * - Accessible mobile drawer trigger
+ * - Centered pill link group with animated spring indicator
+ * - Magnetic Resume download button
+ * - Scroll progress indicator & mobile drawer trigger
  */
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -120,7 +122,7 @@ export default function Navbar() {
             {navigation.map((item) => {
               const isActive = activeSection === item.targetId;
               return (
-                <li key={item.targetId}>
+                <li key={item.targetId} className="navbar-item">
                   <a
                     href={`/#${item.targetId}`}
                     className={`navbar-link ${isActive ? 'is-active' : ''}`}
@@ -130,7 +132,19 @@ export default function Navbar() {
                       handleSectionNavigation(item.targetId);
                     }}
                   >
-                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-pill"
+                        className="navbar-active-indicator"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="navbar-link-text">{item.label}</span>
                   </a>
                 </li>
               );
@@ -139,16 +153,18 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar-actions">
-          <Button
-            href={profile.resumeUrl}
-            download={profile.resumeFileName}
-            variant="outline"
-            size="sm"
-            className="navbar-resume-btn"
-          >
-            <DownloadIcon size={16} />
-            <span>Resume</span>
-          </Button>
+          <Magnetic strength={0.22}>
+            <Button
+              href={profile.resumeUrl}
+              download={profile.resumeFileName}
+              variant="outline"
+              size="sm"
+              className="navbar-resume-btn"
+            >
+              <DownloadIcon size={16} />
+              <span>Resume</span>
+            </Button>
+          </Magnetic>
 
           <button
             type="button"
