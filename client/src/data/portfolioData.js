@@ -7,6 +7,7 @@
 import developerAvatar from '../assets/images/developer-avatar.jpg';
 import tripSplitPreview from '../assets/images/trip-split-preview.jpg';
 import festScannerPreview from '../assets/images/fest-scanner-preview.jpg';
+import algoVaultPreview from '../assets/images/algovault-preview.svg';
 
 export const portfolioData = {
   profile: {
@@ -166,6 +167,43 @@ export const portfolioData = {
         'Duplicate Entry Prevention: Blocks reuse of scanned tickets, including handling simultaneous scan attempts.',
         'Live Attendance Tracking: Streams real-time attendee counts and event entry statistics to organizers.',
         'Offline-Ready Check-in & Export: Supports offline scanning/synchronization during network drops plus attendee data export.',
+      ],
+    },
+    {
+      slug: 'algovault',
+      title: 'AlgoVault – Retro Desktop OS DSA Notebook & C++ AI Mentor',
+      shortDescription:
+        'AlgoVault transforms classic Windows 98/Y2K desktop aesthetics into a modern personal coding workspace. Organize DSA problems by topic and custom patterns, save multiple syntax-highlighted C++ approaches (Brute Force, Better, Optimal), and chat with a backend-secured multimodal AI mentor that understands uploaded screenshots, handwritten notes, and compiler errors.',
+      fullDescription:
+        'A nostalgic Retro Desktop OS notebook for DSA problem solving with a built-in multimodal C++ AI mentor (Full-Stack Web App · AI Integration · UI/UX Design). Organize DSA problems by topic and custom patterns, compare multiple syntax-highlighted C++ approaches, and collaborate with a backend-secured multimodal AI mentor across uploaded screenshots, handwritten notes, and compiler errors.',
+      engineeringChallenges: [
+        'Keeping AI credentials completely off the frontend while powering multimodal chat across text, image uploads, clipboard paste, and drag-and-drop via backend Groq and OpenRouter integrations.',
+        'Hardening file uploads and links with magic-byte content verification, 10 MB configurable upload limits, strict http(s) URL sanitization, and API rate limiting.',
+        'Ensuring reliable password reset delivery through a dual Brevo HTTPS and Gmail SMTP pipeline.',
+      ],
+      imageUrl: algoVaultPreview,
+      imageAlt: 'AlgoVault Retro Desktop OS DSA notebook and C++ AI mentor preview',
+      technologies: [
+        'React',
+        'Vite',
+        'Tailwind CSS',
+        'Framer Motion',
+        'Node.js',
+        'Express',
+        'MongoDB',
+        'JWT',
+        'Multimodal AI',
+        'Groq',
+        'OpenRouter',
+        'Nodemailer',
+      ],
+      githubUrl: 'https://github.com/devanshi-beep/dsa_tracker',
+      liveUrl: 'https://dsa-tracker-five-zeta.vercel.app/',
+      highlights: [
+        'Custom Retro OS Design System: Warm cream graph-paper canvas, olive window chrome, yellow folder shortcuts, red square close buttons, quick-access taskbar, and optional CRT Olive Night mode.',
+        'Multi-Approach C++ Notebook: Store, compare, edit, and reorder unlimited solution approaches per problem with logic notes, time/space complexity badges, and edge-case logs.',
+        'Multimodal AI Mentor: Supports text, single/multiple image uploads, clipboard paste, and drag-and-drop with 8 one-click actions (Explain, Dry Run, Code Review, Optimise, Complexity, Hints, Compare, Revision Notes) and saved chat threads.',
+        'Security & Reliability: Zero frontend API key exposure, magic-byte file content verification, 10 MB configurable upload limits, strict http(s) URL sanitization, rate limiting, and dual Brevo HTTPS / Gmail SMTP password reset delivery.',
       ],
     },
   ],

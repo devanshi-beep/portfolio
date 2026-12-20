@@ -1347,6 +1347,31 @@ html.has-custom-cursor [role='button'] {
     0 0 32px rgba(236, 72, 153, 0.14);
 }
 
+/* Lead Project Spotlight Card spanning full 2-column width on desktop */
+.project-card.is-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+
+.project-card.is-featured .project-media-stage {
+  height: 100%;
+  border-bottom: none;
+  border-right: 1px solid var(--border-hairline);
+}
+
+.project-card.is-featured .project-media-btn,
+.project-card.is-featured .project-media {
+  height: 100%;
+}
+
+.project-card.is-featured .project-body {
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+}
+
+.project-card.is-featured .project-title {
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+}
+
 .project-media-stage {
   perspective: 900px;
   border-bottom: 1px solid var(--border-hairline);
@@ -2264,9 +2289,16 @@ html.has-custom-cursor [role='button'] {
 
   .about-grid,
   .projects-grid,
+  .project-card.is-featured,
   .project-detail-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-card.is-featured .project-media-stage {
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
   }
 
   .tech-constellation {
